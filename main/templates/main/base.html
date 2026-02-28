@@ -1,0 +1,89 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>
+        Enterance |
+        {% block title %}
+        {% endblock title %}
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+     <style type="text/tailwindcss">
+      @theme {
+        --color-clifford: #da373d;
+      }
+    </style>
+</head>
+<body class="relative flex flex-col px-20">
+    <header class="w-full relative py-3 border-b-1 border-black/20   flex justify-around items-center">
+        <div class="flex justify-center items-center">
+            <img src="{% static 'images/icon_180.png' %}" alt="" class="w-13">
+            <h2 class="text-blue-400 text-xm px-3">Enterance</h2>
+        </div>
+        <nav class="md:hidden lg:flex hidden ">
+            <a href="#" class="px-3 text-black de">Home</a>
+            <a href="#" class="px-3 text-black de">Progress</a>
+            <a href="#" class="px-3 text-black de">Planning</a>
+        </nav>
+
+        <div class="more">
+            <div class="dropdown">
+                <a class="btn btn-secondary dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    More
+                </a>
+
+                <ul class="dropdown-menu">
+                    {% if user.is_authenticated %}
+                        <li><a class="dropdown-item" href="#">Action</a></li>
+                        <li><a class="dropdown-item" href="{% url 'main:profile' user.username %}">Profile</a></li>
+                        <li><a class="dropdown-item" href="{% url 'main:logout' %}">LogOut</a></li>
+                    {% else %}
+                        <li><a class="dropdown-item" href="{% url 'main:login' %}">Log In</a></li>
+                        <li><a class="dropdown-item" href="{% url 'main:signup' %}">SignUp</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            
+        </div>
+        <hr>
+
+    </header>
+
+     {% if messages %}
+            {% for message in messages %}
+                {% if message.tags == 'error' %}
+                    <div class="alert alert-danger w-full m-10" role="alert">
+                        {{ message }}
+                    </div>
+                {% elif message.tags == 'success' %}
+                    <div class="alert alert-success w-full m-10" role="alert">
+                        {{message}}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+    {% block body %}
+    {% endblock %}
+
+<footer class="row row-cols-1 row-cols-sm-2 row-cols-md-5  border-top mx-20  p-5 "> <div class="col mb-3"> <a href="/" class="d-flex align-items-center mb-3 link-body-emphasis text-decoration-none" aria-label="Bootstrap">
+     <svg class="bi me-2" width="40" height="32" aria-hidden="true"><use xlink:href="#bootstrap">
+        </use></svg> </a> <p class="text-body-secondary">© 2025</p> </div> <div class="col mb-3">
+            </div>
+             <div class="col mb-3"> 
+                <h5>Section</h5> 
+                <ul class="nav flex-column"> 
+                    <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Home</a></li>
+                     <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Features</a></li>
+                      <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Pricing</a></li>
+                       <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li>
+                       <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About</a></li>
+                    </ul>
+            </div> <div class="col mb-3"> 
+                <h5>Section</h5> <ul class="nav flex-column"> <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Home</a></li> <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Features</a></li> <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Pricing</a></li> <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li> <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About</a></li> </ul> </div> <div class="col mb-3"> <h5>Section</h5> <ul class="nav flex-column"> <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Home</a></li> <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Features</a></li> <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">Pricing</a></li> <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">FAQs</a></li> <li class="nav-item mb-2"><a href="#" class="nav-link p-0 text-body-secondary">About</a></li> </ul> </div> </footer>
+</body>
+</html>

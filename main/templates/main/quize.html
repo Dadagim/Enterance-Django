@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Quiz | Kinematics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .option-btn.correct { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .option-btn.wrong { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto">
+        <div class="flex justify-between items-center mb-6">
+            <span class="text-sm font-bold text-blue-600 uppercase tracking-widest">Question 1 of 10</span>
+            <div class="w-32 h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div class="bg-blue-600 h-full w-10"></div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100">
+
+            <div class="bg-gray-100 p-6 flex justify-center border-b border-gray-100">
+                <div class="w-full max-w-md">
+                    <canvas id="questionGraph" height="150"></canvas>
+                    <p class="text-center text-xs text-gray-400 mt-2 italic">Figure 1.1: Velocity-Time Graph for a moving object.</p>
+                </div>
+            </div>
+
+            <div class="p-8">
+                <h2 class="text-xl font-bold text-gray-800 leading-tight">
+                    Based on the graph above, what is the total displacement of the object during the first 5 seconds?
+                </h2>
+
+                <div class="mt-8 space-y-3">
+                    <button onclick="checkAnswer(this, false)" class="option-btn w-full p-4 text-left border-2 border-gray-200 rounded-xl hover:border-blue-300 hover:bg-blue-50 transition-all font-medium flex justify-between items-center">
+                        <span>A) 10 Meters</span>
+                        <span class="status-icon"></span>
+                    </button>
+
+                    <button onclick="checkAnswer(this, true)" class="option-btn w-full p-4 text-left border-2 border-gray-200 rounded-xl hover:border-blue-300 hover:bg-blue-50 transition-all font-medium flex justify-between items-center">
+                        <span>B) 25 Meters</span>
+                        <span class="status-icon"></span>
+                    </button>
+
+                    <button onclick="checkAnswer(this, false)" class="option-btn w-full p-4 text-left border-2 border-gray-200 rounded-xl hover:border-blue-300 hover:bg-blue-50 transition-all font-medium flex justify-between items-center">
+                        <span>C) 50 Meters</span>
+                        <span class="status-icon"></span>
+                    </button>
+
+                    <button onclick="checkAnswer(this, false)" class="option-btn w-full p-4 text-left border-2 border-gray-200 rounded-xl hover:border-blue-300 hover:bg-blue-50 transition-all font-medium flex justify-between items-center">
+                        <span>D) 5 Meters</span>
+                        <span class="status-icon"></span>
+                    </button>
+                </div>
+
+                <div id="explanation" class="hidden mt-8 p-6 bg-blue-50 rounded-xl border-l-4 border-blue-500">
+                    <h4 class="font-bold text-blue-900 mb-2">Explanation:</h4>
+                    <p class="text-blue-800 text-sm leading-relaxed">
+                        To find the displacement from a Velocity-Time graph, you calculate the **area under the curve**. Since the velocity is constant at $5\text{ m/s}$ for $5\text{ seconds}$, the area is a rectangle: $5 \times 5 = 25\text{ meters}$.
+                    </p>
+                    <button class="mt-4 bg-blue-600 text-white px-6 py-2 rounded-lg text-sm font-bold hover:bg-blue-700">Next Question →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Logic for checking answers
+        function checkAnswer(btn, isCorrect) {
+            // Disable all buttons after choice
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                btn.querySelector('.status-icon').innerHTML = '✓';
+            } else {
+                btn.classList.add('wrong');
+                btn.querySelector('.status-icon').innerHTML = '✕';
+                // Show the correct one too
+                buttons.forEach(b => {
+                    if (b.innerText.includes('B)')) b.classList.add('correct');
+                });
+            }
+
+            // Show explanation
+            document.getElementById('explanation').classList.remove('hidden');
+        }
+
+        // Initialize the Graph in the Question
+        const ctx = document.getElementById('questionGraph').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['0', '1', '2', '3', '4', '5'],
+                datasets: [{
+                    label: 'Velocity (m/s)',
+                    data: [5, 5, 5, 5, 5, 5],
+                    borderColor: '#2563eb',
+                    borderWidth: 3,
+                    fill: true,
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    pointRadius: 0
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true, max: 10, title: { display: true, text: 'Velocity' } },
+                    x: { title: { display: true, text: 'Time (s)' } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

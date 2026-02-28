@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subject Details | Advanced Physics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 min-h-screen p-6">
+
+    <div class="max-w-5xl mx-auto space-y-8">
+
+        <header class="bg-white p-8 rounded-xl shadow-sm border-l-8 border-blue-600">
+            <h1 class="text-4xl font-extrabold text-gray-800">Advanced Physics</h1>
+            <p class="mt-4 text-gray-600 leading-relaxed max-w-3xl">
+                This comprehensive guide covers the fundamental laws of the universe. From classical mechanics to quantum theory, this subject prepares students for high-stakes examinations by analyzing patterns in previous question papers and focusing on core conceptual mastery.
+            </p>
+        </header>
+
+        <section class="bg-white p-8 rounded-xl shadow-lg">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                </svg>
+                Examination Question Trends (2019 - 2024)
+            </h2>
+            <div class="h-64 w-full">
+                <canvas id="examChart"></canvas>
+            </div>
+            <p class="text-xs text-gray-400 mt-4 italic text-center">Data represents the total number of questions extracted from this book appearing in national exams per year.</p>
+        </section>
+
+        <section>
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">Course Units</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <script>
+                    const units = [
+                        { id: 1, title: "Kinematics", desc: "Study of motion without considering forces." },
+                        { id: 2, title: "Dynamics", desc: "Forces, Newton's laws, and momentum." },
+                        { id: 3, title: "Work & Energy", desc: "Conservation laws and mechanical power." },
+                        { id: 4, title: "Thermodynamics", desc: "Heat transfer and the laws of entropy." },
+                        { id: 5, title: "Electromagnetism", desc: "Electric fields, circuits, and magnetic flux." },
+                        { id: 6, title: "Optics", desc: "Reflection, refraction, and wave behavior of light." },
+                        { id: 7, title: "Atomic Physics", desc: "Structure of the atom and nuclear reactions." },
+                        { id: 8, title: "Oscillations", desc: "Simple harmonic motion and resonance." },
+                        { id: 9, title: "Quantum Basics", desc: "Introduction to dual nature and photons." }
+                    ];
+
+                    document.write(units.map(unit => `
+                        <button class="text-left bg-white p-6 rounded-xl border border-transparent hover:border-blue-500 hover:shadow-md transition-all duration-300 group">
+                            <span class="text-xs font-bold text-blue-600 uppercase">Unit 0${unit.id}</span>
+                            <h3 class="text-lg font-bold text-gray-800 mt-1 group-hover:text-blue-700">${unit.title}</h3>
+                            <p class="text-sm text-gray-500 mt-2">${unit.desc}</p>
+                            <div class="mt-4 flex items-center text-sm font-semibold text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                                View Materials →
+                            </div>
+                        </button>
+                    `).join(''));
+                </script>
+
+            </div>
+        </section>
+    </div>
+
+    <script>
+        const ctx = document.getElementById('examChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ['2019', '2020', '2021', '2022', '2023', '2024'],
+                datasets: [{
+                    label: 'Questions Extracted',
+                    data: [12, 19, 15, 25, 22, 30],
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 5,
+                    pointBackgroundColor: '#2563eb'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: { beginAtZero: true },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
